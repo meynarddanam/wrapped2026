@@ -1233,18 +1233,19 @@ const ShareStory = (() => {
  }
  // The symbol is the original 300 x 334 left-hand portion of the logo image;
  // the wordmark is drawn directly using the same embedded DM Sans as the cover.
- function drawBrandLogo(c,img,x,y,w,h,center=false){
+ function drawBrandLogo(c,img,x,y,w,h,ink,center=false){
   c.save();c.font='700 100px "spotifoya Wordmark", "DM Sans", Arial, sans-serif';
   const name='spotifoya',wordW=c.measureText(name).width/100,iconW=img?1.24*300/334:0,gap=img?.14:0;
   const tmW=.35,total=iconW+gap+wordW+tmW,size=Math.min(w/total,h/1.24),used=total*size;
   let left=x+(center?(w-used)/2:0),mid=y+h/2;
   if(img)c.drawImage(img,0,0,300,334,left,mid-.62*size,iconW*size,1.24*size);
-  const tx=left+(iconW+gap)*size;c.font='700 '+size+'px "spotifoya Wordmark", "DM Sans", Arial, sans-serif';c.textBaseline='middle';c.textAlign='left';c.fillStyle='#fff9ed';c.fillText(name,tx,mid);
+  const tx=left+(iconW+gap)*size;c.font='700 '+size+'px "spotifoya Wordmark", "DM Sans", Arial, sans-serif';c.textBaseline='middle';c.textAlign='left';c.fillStyle=ink;c.fillText(name,tx,mid);
   c.font='700 '+(.26*size)+'px "spotifoya Wordmark", "DM Sans", Arial, sans-serif';c.fillText('™',tx+wordW*size+.04*size,mid-.29*size);c.restore();
  }
  function brand(c,d,a,p){
   if(d.kind!=='cover'){
-   rect(c,M,35,164,45,7,'#240e38');drawBrandLogo(c,a.logo,M+7,39,150,37,true);
+   // Transparent logo; use the slide palette's foreground for contrast.
+    drawBrandLogo(c,a.logo,M+7,39,150,37,p[3],true);
   }else text(c,'OUR 2026 RECAP',M,43,260,15,p[3],{maxLines:1});
   text(c,String(d.n+1).padStart(2,'0')+' / '+String(d.total||slides.length).padStart(2,'0'),W-M-90,45,90,14,p[3],{align:'right'});
   line(c,M,90,W-M,90,p[3]+'55',1);
@@ -1304,7 +1305,7 @@ const ShareStory = (() => {
   switch(d.kind){
    case 'cover':{
     text(c,d.kicker.toUpperCase(),M,118,460,15,'#ffdba6',{maxLines:1});
-    drawBrandLogo(c,a.logo,M,190,460,124);
+    drawBrandLogo(c,a.logo,M,190,460,124,p[3]);
     text(c,'Wrapped',M,329,460,84,ink,{maxLines:1,leading:1});
     text(c,'2026',M,411,460,85,'#ffce72',{maxLines:1,leading:1});
     c.save();for(let i=0;i<5;i++)ring(c,379,622,116-i*16,'#fba7e0'+(i%2?'80':'44'),8);c.fillStyle='#290845';c.beginPath();c.arc(379,622,88,0,Math.PI*2);c.fill();sunflower(c,379,622,92);c.restore();
